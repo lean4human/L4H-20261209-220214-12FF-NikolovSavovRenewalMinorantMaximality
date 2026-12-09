@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-220214-12FF-NikolovSavovRenewalMinorantMaximality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $k\\ge 3$, let\n$$\nA_k=\\left\\{(p_1,\\ldots,p_{k-1})\\in\\mathbb R^{k-1}: p_i\\ge 0\\ (1\\le i<k),\\ \\sum_{i=1}^{k-1}p_i\\le 1\\right\\},\\qquad\np_k=1-\\sum_{i=1}^{k-1}p_i.\n$$\nFor $p\\in A_k$, define the renewal masses $u_n(p)$ by\n$$\nu_0(p)=1,\\qquad u_n(p)=\\sum_{\\ell=1}^{\\min(n,k)}p_\\ell u_{n-\\ell}(p)\\quad(n\\ge 1).\n$$\nLet $\\mathcal A_k$ consist of the real polynomials $P$ in $k-1$ variables of total degree at most $k-1$ such that $P(p)\\le u_n(p)$ for every $p\\in A_k$ and every $n\\ge 1$. Order them by $P\\preceq R$ when $P(p)\\le R(p)$ for every $p\\in A_k$. Define\n$$\nQ_k(p)=\\prod_{j=1}^{k-1}\\left(\\sum_{i=1}^{j}p_i\\right).\n$$\nIs $Q_k$ maximal in $\\mathcal A_k$ for every $k\\ge 3$? In other words, does $Q_k\\in\\mathcal A_k$ hold and does each $P\\in\\mathcal A_k$ with $Q_k\\preceq P$ satisfy $P=Q_k$?",
+          "title": "Nikolov–Savov Conjecture 3.7 on maximal polynomial minorants of renewal masses",
+          "value": "The conjecture asks whether the product of the partial sums can be raised on the simplex by a polynomial of total degree at most $k-1$ that stays below every positive-time renewal mass."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 3$，令\n$$\nA_k=\\left\\{(p_1,\\ldots,p_{k-1})\\in\\mathbb R^{k-1}: p_i\\ge 0\\ (1\\le i<k),\\ \\sum_{i=1}^{k-1}p_i\\le 1\\right\\},\\qquad\np_k=1-\\sum_{i=1}^{k-1}p_i.\n$$\n对 $p\\in A_k$，更新概率 $u_n(p)$ 由下列初值和递推式确定。\n$$\nu_0(p)=1,\\qquad u_n(p)=\\sum_{\\ell=1}^{\\min(n,k)}p_\\ell u_{n-\\ell}(p)\\quad(n\\ge 1).\n$$\n令 $\\mathcal A_k$ 为以下实系数多项式组成的集合。每个 $P$ 有 $k-1$ 个变量，总次数至多为 $k-1$，且对每个 $p\\in A_k$ 和每个 $n\\ge 1$ 都有 $P(p)\\le u_n(p)$。若对每个 $p\\in A_k$ 都有 $P(p)\\le R(p)$，记 $P\\preceq R$。令\n$$\nQ_k(p)=\\prod_{j=1}^{k-1}\\left(\\sum_{i=1}^{j}p_i\\right).\n$$\n对每个 $k\\ge 3$，$Q_k$ 是否都是 $\\mathcal A_k$ 的极大元？也就是说，是否有 $Q_k\\in\\mathcal A_k$，且每个满足 $Q_k\\preceq P$ 的 $P\\in\\mathcal A_k$ 都等于 $Q_k$？",
+          "title": "Nikolov–Savov 猜想 3.7 的更新概率多项式下界极大性断言",
+          "value": "该猜想询问能否在单纯形上用一个总次数至多为 $k-1$ 的多项式抬高部分和的乘积，同时使它始终不超过各正整数时刻的更新概率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nikolai Nikolov",
+          "Mladen Savov"
+        ],
+        "locator": "arXiv:2307.00545v2. §3, Conjecture 3.7, maximality clause, p. 5. The renewal recurrence and product are in §2, equations (2.2) and (2.5), p. 2. The simplex, minorant class and maximality are defined in §2, equations (2.6)–(2.8), p. 3. Proposition 3.5, p. 4, gives the lower bound. Proposition 3.8, p. 5, proves the case k = 3.",
+        "path": "README.md",
+        "prior_credit": "Nikolai Nikolov and Mladen Savov posed the conjecture and proved the case k = 3 in Proposition 3.8. TrureTuring refutes the universal maximality clause at k = 4 in D5.S3.StatisticalMechanics.RandomWalks.RenewalMinorantMaximalityRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "fca89dd0061343e3451cc0ac3223c55350366ef0",
+        "sha256": "5ac2fb1e281e8fd5196cda1d313ecaa2599553aaadadda5f3a4a593e98f1b5dd"
+      },
+      "state": "preparing",
+      "target_digest": "0a61067dccb9f9943aa6243d7c8296494d9c90e969f8ad7ea314e261deaa0643"
+    }
+  }
 }
