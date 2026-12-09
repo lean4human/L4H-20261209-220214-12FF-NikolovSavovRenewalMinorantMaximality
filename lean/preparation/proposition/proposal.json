@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $k\\ge 3$, let\n$$\nA_k=\\left\\{(p_1,\\ldots,p_{k-1})\\in\\mathbb R^{k-1}: p_i\\ge 0\\ (1\\le i<k),\\ \\sum_{i=1}^{k-1}p_i\\le 1\\right\\},\\qquad\np_k=1-\\sum_{i=1}^{k-1}p_i.\n$$",
+      "id": "simplex",
+      "lean_fragment": "def NikolovSavovRenewal.Ak (k : ℕ) : Set (Fin (k - 1) → ℝ) :=\n  {p | (∀ i, 0 ≤ p i) ∧ ∑ i, p i ≤ 1}\n\n/-- The masses p_l, with p_k the remaining mass; l is one-based. -/\nnoncomputable def NikolovSavovRenewal.stepMass {k : ℕ} (p : Fin (k - 1) → ℝ) (l : ℕ) : ℝ :=\n  if h : 1 ≤ l ∧ l < k then p ⟨l - 1, by omega⟩\n  else if l = k then 1 - ∑ i, p i else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The steps are independent and identically distributed on $\\{1,\\ldots,k\\}$ with masses $p_1,\\ldots,p_k$. Zero masses are allowed, so the quantifier covers the entire closed simplex, including periodic laws.",
+      "id": "step-law",
+      "lean_fragment": "noncomputable def NikolovSavovRenewal.stepMass {k : ℕ} (p : Fin (k - 1) → ℝ) (l : ℕ) : ℝ :=\n  if h : 1 ≤ l ∧ l < k then p ⟨l - 1, by omega⟩\n  else if l = k then 1 - ∑ i, p i else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $p\\in A_k$, define the renewal masses $u_n(p)$ by\n$$\nu_0(p)=1,\\qquad u_n(p)=\\sum_{\\ell=1}^{\\min(n,k)}p_\\ell u_{n-\\ell}(p)\\quad(n\\ge 1).\n$$",
+      "id": "renewal",
+      "lean_fragment": "noncomputable def NikolovSavovRenewal.renewal {k : ℕ} (p : Fin (k - 1) → ℝ) : ℕ → ℝ\n  | 0 => 1\n  | n + 1 => ∑ l : Fin (min (n + 1) k),\n      NikolovSavovRenewal.stepMass p (l.val + 1) * NikolovSavovRenewal.renewal p ((n + 1) - (l.val + 1))\ntermination_by n => n\ndecreasing_by have _h := l.isLt; omega",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal A_k$ consist of the real polynomials $P$ in $k-1$ variables of total degree at most $k-1$ such that $P(p)\\le u_n(p)$ for every $p\\in A_k$ and every $n\\ge 1$. Order them by $P\\preceq R$ when $P(p)\\le R(p)$ for every $p\\in A_k$.",
+      "id": "minorants",
+      "lean_fragment": "def NikolovSavovRenewal.polynomialLE {k : ℕ} (P P' : MvPolynomial (Fin (k - 1)) ℝ) : Prop :=\n  ∀ p ∈ NikolovSavovRenewal.Ak k, eval p P ≤ eval p P'\n\n/-- Equation (2.7), interpreting P ≺ m_k as a lower bound at every positive time. -/\ndef NikolovSavovRenewal.minorantClass (k : ℕ) : Set (MvPolynomial (Fin (k - 1)) ℝ) :=\n  {P | P.totalDegree ≤ k - 1 ∧ ∀ p ∈ NikolovSavovRenewal.Ak k, ∀ n : ℕ, 1 ≤ n → eval p P ≤ NikolovSavovRenewal.renewal p n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define\n$$\nQ_k(p)=\\prod_{j=1}^{k-1}\\left(\\sum_{i=1}^{j}p_i\\right).\n$$",
+      "id": "partial-sums",
+      "lean_fragment": "noncomputable def NikolovSavovRenewal.Q (k : ℕ) : MvPolynomial (Fin (k - 1)) ℝ :=\n  ∏ j : Fin (k - 1), ∑ l : Fin (k - 1), if l ≤ j then X l else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $Q_k$ maximal in $\\mathcal A_k$ for every $k\\ge 3$? In other words, does $Q_k\\in\\mathcal A_k$ hold and does each $P\\in\\mathcal A_k$ with $Q_k\\preceq P$ satisfy $P=Q_k$?",
+      "id": "maximality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 3 ≤ k → NikolovSavovRenewal.Q k ∈ NikolovSavovRenewal.minorantClass k ∧\n    ∀ P ∈ NikolovSavovRenewal.minorantClass k, NikolovSavovRenewal.polynomialLE (NikolovSavovRenewal.Q k) P → P = NikolovSavovRenewal.Q k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fca89dd0061343e3451cc0ac3223c55350366ef0",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the first clause of Conjecture 3.7 over the full closed simplex. It expresses the renewal minimum bound through all positive-time inequalities and retains both membership and the maximality implication.",
+      "credit": "Nikolai Nikolov and Mladen Savov posed the conjecture in §3 of arXiv:2307.00545v2 and proved the case k = 3 in Proposition 3.8. TrureTuring’s fixed declaration refutes the ordinary-class clause at k = 4.",
+      "motivation": "The minimum positive-time renewal probability depends on the step masses. The product of the partial sums gives a polynomial lower bound. Maximality asks whether a degree-bounded minorant can dominate this product on the entire simplex and improve it somewhere.",
+      "statement": "For each integer $k\\ge 3$, let\n$$\nA_k=\\left\\{(p_1,\\ldots,p_{k-1})\\in\\mathbb R^{k-1}: p_i\\ge 0\\ (1\\le i<k),\\ \\sum_{i=1}^{k-1}p_i\\le 1\\right\\},\\qquad\np_k=1-\\sum_{i=1}^{k-1}p_i.\n$$\nFor $p\\in A_k$, define the renewal masses $u_n(p)$ by\n$$\nu_0(p)=1,\\qquad u_n(p)=\\sum_{\\ell=1}^{\\min(n,k)}p_\\ell u_{n-\\ell}(p)\\quad(n\\ge 1).\n$$\nLet $\\mathcal A_k$ consist of the real polynomials $P$ in $k-1$ variables of total degree at most $k-1$ such that $P(p)\\le u_n(p)$ for every $p\\in A_k$ and every $n\\ge 1$. Order them by $P\\preceq R$ when $P(p)\\le R(p)$ for every $p\\in A_k$. Define\n$$\nQ_k(p)=\\prod_{j=1}^{k-1}\\left(\\sum_{i=1}^{j}p_i\\right).\n$$\nIs $Q_k$ maximal in $\\mathcal A_k$ for every $k\\ge 3$? In other words, does $Q_k\\in\\mathcal A_k$ hold and does each $P\\in\\mathcal A_k$ with $Q_k\\preceq P$ satisfy $P=Q_k$?",
+      "title": "Nikolov–Savov Conjecture 3.7 on maximal polynomial minorants of renewal masses"
+    },
+    "zh": {
+      "contribution": "目标形式化猜想 3.7 第一项，在整个闭单纯形上以每个正整数时刻的不等式表达对最小更新概率的下界，并保留候选的成员资格与极大性蕴含式。",
+      "credit": "Nikolai Nikolov 和 Mladen Savov 在 arXiv:2307.00545v2 第 3 节提出猜想，并在命题 3.8 证明 k = 3 的情形。TrureTuring 的固定声明在 k = 4 否证普通类中的极大性断言。",
+      "motivation": "正整数时刻的最小更新概率随步长分布而变化，部分和的乘积给出一个多项式下界。极大性询问是否存在同样满足次数限制的下界多项式，在整个单纯形上支配该乘积并在某处严格改进。",
+      "statement": "对每个整数 $k\\ge 3$，令\n$$\nA_k=\\left\\{(p_1,\\ldots,p_{k-1})\\in\\mathbb R^{k-1}: p_i\\ge 0\\ (1\\le i<k),\\ \\sum_{i=1}^{k-1}p_i\\le 1\\right\\},\\qquad\np_k=1-\\sum_{i=1}^{k-1}p_i.\n$$\n对 $p\\in A_k$，更新概率 $u_n(p)$ 由下列初值和递推式确定。\n$$\nu_0(p)=1,\\qquad u_n(p)=\\sum_{\\ell=1}^{\\min(n,k)}p_\\ell u_{n-\\ell}(p)\\quad(n\\ge 1).\n$$\n令 $\\mathcal A_k$ 为以下实系数多项式组成的集合。每个 $P$ 有 $k-1$ 个变量，总次数至多为 $k-1$，且对每个 $p\\in A_k$ 和每个 $n\\ge 1$ 都有 $P(p)\\le u_n(p)$。若对每个 $p\\in A_k$ 都有 $P(p)\\le R(p)$，记 $P\\preceq R$。令\n$$\nQ_k(p)=\\prod_{j=1}^{k-1}\\left(\\sum_{i=1}^{j}p_i\\right).\n$$\n对每个 $k\\ge 3$，$Q_k$ 是否都是 $\\mathcal A_k$ 的极大元？也就是说，是否有 $Q_k\\in\\mathcal A_k$，且每个满足 $Q_k\\preceq P$ 的 $P\\in\\mathcal A_k$ 都等于 $Q_k$？",
+      "title": "Nikolov–Savov 猜想 3.7 的更新概率多项式下界极大性断言"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-220214-12FF-NikolovSavovRenewalMinorantMaximality",
+  "review_scope": {
+    "boundary_cases": "The simplex includes zero weights and weights with zero residual. The initial value at n = 0 enters the recurrence, while the minorant test starts at n = 1.",
+    "correspondence": {
+      "conclusion": "For every admissible k, Qₖ belongs to the ordinary minorant class and every class member that pointwise dominates Qₖ equals Qₖ.",
+      "correspondence": "Fin (k - 1) indexes the first k minus one coordinates. Quantification over every positive time encodes the bound by the minimum in (2.4), and Lean retains the comparison and equality of (2.8).",
+      "definitions": "Use (2.1)–(2.8) for the renewal masses, minimum, partial-sum product, simplex, minorants and maximality. The paper’s ≺ is a weak pointwise comparison.",
+      "hypotheses": "For each integer k ≥ 3 the common step law lives on the closed simplex, with a residual kth mass and zero masses permitted. Competitors are real polynomials of total degree at most k minus one.",
+      "reviewer": "site-review-EX59q8MoKcCUvd32s9CcCL5OcvH0q_F2knean03KXTo",
+      "scope": "The target is the first clause of Conjecture 3.7. The largest-element question in the hatted class is a separate second clause with its own degree restrictions in (2.9).",
+      "source_statement": "The frozen README states the maximality clause of Nikolov–Savov Conjecture 3.7 at §3, p. 5 of arXiv:2307.00545v2."
+    },
+    "dependencies": "The paper’s recurrence and definitions fix the target and Mathlib supplies finite sums and multivariate polynomials. The proof adapter cites the fixed upstream refutation.",
+    "domains": "The mass vectors and polynomial coefficients are real. Natural k ≥ 3 and positive natural times n encode the corresponding integer ranges in the source.",
+    "nonvacuity": "The closed simplex contains deterministic and mixed laws. The zero polynomial is a minorant, Proposition 3.5 gives membership of Qₖ, and Proposition 3.8 proves the k = 3 case.",
+    "preparer": "site-publication-fca89dd0061343e3451cc0ac3223c55350366ef0",
+    "reviewer": "site-review-EX59q8MoKcCUvd32s9CcCL5OcvH0q_F2knean03KXTo",
+    "source_sha256": "5ac2fb1e281e8fd5196cda1d313ecaa2599553aaadadda5f3a4a593e98f1b5dd",
+    "target_digest": "0a61067dccb9f9943aa6243d7c8296494d9c90e969f8ad7ea314e261deaa0643"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nikolai Nikolov",
+      "Mladen Savov"
+    ],
+    "locator": "arXiv:2307.00545v2. §3, Conjecture 3.7, maximality clause, p. 5. The renewal recurrence and product are in §2, equations (2.2) and (2.5), p. 2. The simplex, minorant class and maximality are defined in §2, equations (2.6)–(2.8), p. 3. Proposition 3.5, p. 4, gives the lower bound. Proposition 3.8, p. 5, proves the case k = 3.",
+    "path": "README.md",
+    "prior_credit": "Nikolai Nikolov and Mladen Savov posed the conjecture and proved the case k = 3 in Proposition 3.8. TrureTuring refutes the universal maximality clause at k = 4 in D5.S3.StatisticalMechanics.RandomWalks.RenewalMinorantMaximalityRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "fca89dd0061343e3451cc0ac3223c55350366ef0",
+    "sha256": "5ac2fb1e281e8fd5196cda1d313ecaa2599553aaadadda5f3a4a593e98f1b5dd"
+  },
+  "source_digest": "5ac2fb1e281e8fd5196cda1d313ecaa2599553aaadadda5f3a4a593e98f1b5dd",
+  "sources": {
+    "README.md": {
+      "sha256": "5ac2fb1e281e8fd5196cda1d313ecaa2599553aaadadda5f3a4a593e98f1b5dd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.MvPolynomial.Degrees\nimport Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Data.Real.Basic\nimport Mathlib.Tactic.Linarith\n\nopen Finset MvPolynomial\n\n/-- The simplex A_k of equation (2.6), with zero-based coordinates. -/\ndef NikolovSavovRenewal.Ak (k : ℕ) : Set (Fin (k - 1) → ℝ) :=\n  {p | (∀ i, 0 ≤ p i) ∧ ∑ i, p i ≤ 1}\n\n/-- The masses p_l, with p_k the remaining mass; l is one-based. -/\nnoncomputable def NikolovSavovRenewal.stepMass {k : ℕ} (p : Fin (k - 1) → ℝ) (l : ℕ) : ℝ :=\n  if h : 1 ≤ l ∧ l < k then p ⟨l - 1, by omega⟩\n  else if l = k then 1 - ∑ i, p i else 0\n\n/-- Equation (2.2): u_0 = 1 and u_n = sum from l = 1 to min(n,k) of p_l u_(n-l). -/\nnoncomputable def NikolovSavovRenewal.renewal {k : ℕ} (p : Fin (k - 1) → ℝ) : ℕ → ℝ\n  | 0 => 1\n  | n + 1 => ∑ l : Fin (min (n + 1) k),\n      NikolovSavovRenewal.stepMass p (l.val + 1) * NikolovSavovRenewal.renewal p ((n + 1) - (l.val + 1))\ntermination_by n => n\ndecreasing_by have _h := l.isLt; omega\n\n/-- The pointwise ordering P ≺ P' on A_k, as in §2. -/\ndef NikolovSavovRenewal.polynomialLE {k : ℕ} (P P' : MvPolynomial (Fin (k - 1)) ℝ) : Prop :=\n  ∀ p ∈ NikolovSavovRenewal.Ak k, eval p P ≤ eval p P'\n\n/-- Equation (2.7), interpreting P ≺ m_k as a lower bound at every positive time. -/\ndef NikolovSavovRenewal.minorantClass (k : ℕ) : Set (MvPolynomial (Fin (k - 1)) ℝ) :=\n  {P | P.totalDegree ≤ k - 1 ∧ ∀ p ∈ NikolovSavovRenewal.Ak k, ∀ n : ℕ, 1 ≤ n → eval p P ≤ NikolovSavovRenewal.renewal p n}\n\n/-- Equation (2.5): the product of the first k-1 partial sums. -/\nnoncomputable def NikolovSavovRenewal.Q (k : ℕ) : MvPolynomial (Fin (k - 1)) ℝ :=\n  ∏ j : Fin (k - 1), ∑ l : Fin (k - 1), if l ≤ j then X l else 0\n\n/-- The maximality clause of Nikolov–Savov Conjecture 3.7, with maximal as in (2.8). -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 3 ≤ k → NikolovSavovRenewal.Q k ∈ NikolovSavovRenewal.minorantClass k ∧\n    ∀ P ∈ NikolovSavovRenewal.minorantClass k, NikolovSavovRenewal.polynomialLE (NikolovSavovRenewal.Q k) P → P = NikolovSavovRenewal.Q k\n",
+    "state": "preparing",
+    "target_digest": "0a61067dccb9f9943aa6243d7c8296494d9c90e969f8ad7ea314e261deaa0643"
+  },
+  "target_id": "proposition"
+}
