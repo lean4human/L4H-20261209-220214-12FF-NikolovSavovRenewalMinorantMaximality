@@ -24,6 +24,30 @@
           "value": "该猜想询问能否在单纯形上用一个总次数至多为 $k-1$ 的多项式抬高部分和的乘积，同时使它始终不超过各正整数时刻的更新概率。"
         }
       },
+      "review": {
+        "boundary_cases": "The simplex includes zero weights and weights with zero residual. The initial value at n = 0 enters the recurrence, while the minorant test starts at n = 1.",
+        "correspondence": {
+          "conclusion": "For every admissible k, Qₖ belongs to the ordinary minorant class and every class member that pointwise dominates Qₖ equals Qₖ.",
+          "correspondence": "Fin (k - 1) indexes the first k minus one coordinates. Quantification over every positive time encodes the bound by the minimum in (2.4), and Lean retains the comparison and equality of (2.8).",
+          "definitions": "Use (2.1)–(2.8) for the renewal masses, minimum, partial-sum product, simplex, minorants and maximality. The paper’s ≺ is a weak pointwise comparison.",
+          "hypotheses": "For each integer k ≥ 3 the common step law lives on the closed simplex, with a residual kth mass and zero masses permitted. Competitors are real polynomials of total degree at most k minus one.",
+          "reviewer": "site-review-EX59q8MoKcCUvd32s9CcCL5OcvH0q_F2knean03KXTo",
+          "scope": "The target is the first clause of Conjecture 3.7. The largest-element question in the hatted class is a separate second clause with its own degree restrictions in (2.9).",
+          "source_statement": "The frozen README states the maximality clause of Nikolov–Savov Conjecture 3.7 at §3, p. 5 of arXiv:2307.00545v2."
+        },
+        "dependencies": "The paper’s recurrence and definitions fix the target and Mathlib supplies finite sums and multivariate polynomials. The proof adapter cites the fixed upstream refutation.",
+        "domains": "The mass vectors and polynomial coefficients are real. Natural k ≥ 3 and positive natural times n encode the corresponding integer ranges in the source.",
+        "evidence": {
+          "audit_sha256": "8ecbe95835e9239b8995e809f1e02085a6e76919a16b8975cd740c034d1d8334",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2ea7a7dfc2f1ec57a6680dd144e31566a48fc37506679a40ab2b5aadc5cfd730"
+        },
+        "nonvacuity": "The closed simplex contains deterministic and mixed laws. The zero polynomial is a minorant, Proposition 3.5 gives membership of Qₖ, and Proposition 3.8 proves the k = 3 case.",
+        "preparer": "site-publication-fca89dd0061343e3451cc0ac3223c55350366ef0",
+        "reviewer": "site-review-EX59q8MoKcCUvd32s9CcCL5OcvH0q_F2knean03KXTo",
+        "source_sha256": "5ac2fb1e281e8fd5196cda1d313ecaa2599553aaadadda5f3a4a593e98f1b5dd",
+        "target_digest": "0a61067dccb9f9943aa6243d7c8296494d9c90e969f8ad7ea314e261deaa0643"
+      },
       "source": {
         "authors": [
           "Nikolai Nikolov",
@@ -35,7 +59,7 @@
         "revision": "fca89dd0061343e3451cc0ac3223c55350366ef0",
         "sha256": "5ac2fb1e281e8fd5196cda1d313ecaa2599553aaadadda5f3a4a593e98f1b5dd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0a61067dccb9f9943aa6243d7c8296494d9c90e969f8ad7ea314e261deaa0643"
     }
   }

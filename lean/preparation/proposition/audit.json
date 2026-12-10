@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero coordinates and the face where the listed coordinates sum to one remain in scope, with kth mass zero on that face.",
+      "clause": "simplex",
+      "conclusion": "Subtracting that sum from one gives the kth mass, so the full list is nonnegative and sums to one.",
+      "definitions": "The paper groups the first k minus one masses in its simplex. The Fin index i denotes the paper coordinate p at i plus one.",
+      "dependencies": "The source is the p. 2 finite step law and equation (2.6). Lean uses real-valued functions on Fin with a finite sum.",
+      "hypotheses": "Every coordinate is weakly nonnegative, and the sum of the first k minus one coordinates is at most one.",
+      "nonvacuity": "The zero vector belongs to each simplex and represents a deterministic step of size k. Positive coordinates summing below one also occur.",
+      "quantifiers": "For each integer k at least three, p ranges over real vectors with exactly k minus one freely listed coordinates.",
+      "scope_and_credit": "Nikolov and Savov use this closed simplex as the common pointwise domain for the first clause of their conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero probabilities are permitted, including p₁ = 0 and deterministic or periodic laws. Values beyond k carry zero mass.",
+      "clause": "step-law",
+      "conclusion": "The real mass vector determines the whole renewal sequence through the recurrence, so the Lean target can quantify directly over the mass vector.",
+      "definitions": "stepMass reads coordinate l minus one for 1 ≤ l < k and computes the residual mass at l = k.",
+      "dependencies": "The fixed README law agrees with the opening of §2 and supplies the probability interpretation of equation (2.2).",
+      "hypotheses": "The paper assumes independent and identically distributed positive steps with nonnegative masses summing to one. The recurrence encodes their renewal masses.",
+      "nonvacuity": "Every point of the closed simplex gives a normalized finite probability law, which can supply an independent identically distributed sequence.",
+      "quantifiers": "The walk consists of independent increments with one common mass for each allowed integer size from one through k.",
+      "scope_and_credit": "These are the original authors’ step assumptions. The conjecture applies on the entire closed simplex across all admissible k.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff is n for times below k and k for times at least k. At time one the recurrence returns the first step mass.",
+      "clause": "renewal",
+      "conclusion": "The initial value is one, and the recurrence adds each step mass times the renewal mass at the time left after that step.",
+      "definitions": "In the positive branch, a Fin index l corresponds to step size l.val plus one. The sum has exactly min(n,k) terms at time n.",
+      "dependencies": "Equations (2.1) and (2.2) give the probability meaning and recurrence. The Lean recursion terminates on the natural time index.",
+      "hypotheses": "The step sizes summed over are at least one and at most n, so each term uses an earlier time and natural subtraction gives its intended index.",
+      "nonvacuity": "The initial value and strict decrease of the time index define a sequence for every supported mass vector, including all boundary vectors.",
+      "quantifiers": "For each simplex point the initial condition is at time zero, and the recurrence applies at every positive integer time.",
+      "scope_and_credit": "This is the renewal sequence used in Nikolov and Savov’s minorant definition. The conjecture needs the values at all positive times.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree cutoff and all evaluation inequalities include equality. Time zero supplies the recurrence initial value and is exempt from the minorant test.",
+      "clause": "minorants",
+      "conclusion": "Bounding each positive-time mass is equivalent to bounding mₖ from below in the sense P(p) ≤ mₖ(p). The order compares evaluations weakly at every point.",
+      "definitions": "The paper degree is the highest combined monomial power. Lean uses totalDegree and eval on real multivariate polynomials.",
+      "dependencies": "Use the minimum in (2.4), corroborated by (3.5) and the proof of Proposition 3.8. The printed max for mₖ in (3.1) is a typographical error.",
+      "hypotheses": "A candidate has total degree at most k minus one and its evaluation at each simplex point bounds every positive-time renewal mass from below.",
+      "nonvacuity": "Renewal masses are probabilities, so the zero polynomial satisfies the lower-bound condition. Proposition 3.5 also gives the candidate Qₖ as a member.",
+      "quantifiers": "The minorant condition ranges over every simplex point and every positive integer time, with real polynomials in k minus one variables.",
+      "scope_and_credit": "Equations (2.6)–(2.8) specify the authors’ ordinary minorant class and weak pointwise order used in the first clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a boundary point a factor can vanish or can equal one. The formula takes the same product across the full closed simplex.",
+      "clause": "partial-sums",
+      "conclusion": "Evaluating Q on a mass vector multiplies precisely the first k minus one partial sums from equation (2.5).",
+      "definitions": "Lean uses zero-based Fin indices. The term X l is retained exactly when l ≤ j, which is the one-based condition i ≤ j.",
+      "dependencies": "Equation (2.5) fixes the product, and Proposition 3.5 gives its lower bound for the renewal minimum in equation (3.6).",
+      "hypotheses": "Each factor uses only the displayed k minus one simplex coordinates. The residual mass is available to the recurrence.",
+      "nonvacuity": "For k = 3 the first two factors give p₁(p₁ + p₂), the polynomial used in Proposition 3.8.",
+      "quantifiers": "For each k at least three, the outer product runs from j = 1 through k minus one and the inner sum runs from i = 1 through j.",
+      "scope_and_credit": "The candidate Qₖ is the product defined by the original authors and named in both clauses of their Conjecture 3.7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order is weak, so it includes P = Qₖ. The first admitted k is three, whose case is established in the source.",
+      "clause": "maximality",
+      "conclusion": "The Lean target asks for the positive membership and maximality assertion. The fixed TrureTuring result supplies its negation at k = 4.",
+      "definitions": "Maximality expands into membership of Qₖ and the implication from Qₖ ≼ P to equality P = Qₖ, as in (2.8).",
+      "dependencies": "Equation (2.8) gives the exact implication used in the first clause of Conjecture 3.7. Proposition 3.8 supplies the original special case.",
+      "hypotheses": "The competitor must satisfy the same real total-degree and all-times minorant conditions, with Qₖ weakly below it across the simplex.",
+      "nonvacuity": "Proposition 3.5 supplies positive membership evidence, and Proposition 3.8 covers k = 3. The competing polynomial in the fixed result supplies the k = 4 test.",
+      "quantifiers": "The target is universal over every natural k with 3 ≤ k and over every competing polynomial in the ordinary minorant class for that k.",
+      "scope_and_credit": "Credit Nikolov and Savov for posing the two clauses and proving k = 3, and TrureTuring for refuting the ordinary-class clause at k = 4.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2ea7a7dfc2f1ec57a6680dd144e31566a48fc37506679a40ab2b5aadc5cfd730",
+  "repository": "lean4human/L4H-20261209-220214-12FF-NikolovSavovRenewalMinorantMaximality",
+  "reviewer_operation": "site-review-EX59q8MoKcCUvd32s9CcCL5OcvH0q_F2knean03KXTo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed README includes the positive quantified first clause of Conjecture 3.7 and all of its defining conditions from §2. The excerpts cover the closed simplex and residual mass, the step assumptions, the initial value and renewal recurrence, the degree-bound and pointwise order, the product, and both obligations of maximality. The hatted-class assertion is independently stated in the second clause and has a different degree constraint in (2.9). Proposition 3.8 establishes both clauses at k = 3, and the cited TrureTuring declaration refutes the first clause at k = 4.",
+  "source_digest": "5ac2fb1e281e8fd5196cda1d313ecaa2599553aaadadda5f3a4a593e98f1b5dd",
+  "target_id": "proposition"
+}
